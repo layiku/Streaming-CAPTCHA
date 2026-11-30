@@ -306,6 +306,8 @@ make test-e2e
 
 ---
 
-## 许可证
+## 版权与许可证
+
+版权所有 © 2026，由 **Liu Han**（<18810302@qq.com>）和 **ChuangCache Ltd.** 共同所有。
 
 本项目基于 [MIT License](LICENSE) 开源发布。

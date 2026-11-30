@@ -304,6 +304,8 @@ See [`docs/testing.md`](docs/testing.md) for integration tests and fuzz targets.
 
 ---
 
-## License
+## Copyright & License
+
+Copyright © 2026 **Liu Han** (<18810302@qq.com>) and **ChuangCache Ltd.** Jointly owned.
 
 Released under the [MIT License](LICENSE).
