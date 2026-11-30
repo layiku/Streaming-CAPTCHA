@@ -1,0 +1,37 @@
+# Version control
+.git/
+
+# Node dependencies (installed inside Docker)
+node_modules/
+web/*/node_modules/
+
+# Pre-built frontend assets (rebuilt inside Docker)
+web/*/dist/
+internal/console/dist/
+
+# Go build output
+/server
+/producer
+/lsdc
+
+# Pool data files (never commit)
+*.h264
+*.idx
+
+# Runtime data
+*.db
+*.sqlite
+admins.json
+audit.log
+testdata/pool/admins.json
+testdata/pool/audit.log
+
+# Test artifacts
+coverage.out
+coverage.html
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store

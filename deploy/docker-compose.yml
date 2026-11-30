@@ -1,0 +1,49 @@
+name: lsdc
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Volumes
+# ─────────────────────────────────────────────────────────────────────────────
+volumes:
+  pool-data:
+  lsdc-data:
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Services
+# ─────────────────────────────────────────────────────────────────────────────
+services:
+
+  # Offline producer: renders + encodes NALU pool and writes it to the volume.
+  # Runs once and exits; server waits for it to complete.
+  producer:
+    build:
+      context: ..
+      target: producer
+    image: lsdc-producer:latest
+    command: ["--out", "/pool", "--frames", "30"]
+    volumes:
+      - pool-data:/pool
+    restart: "no"
+
+  # LSDC server: serves WebRTC CAPTCHA + admin console.
+  server:
+    build:
+      context: ..
+      target: server
+    image: lsdc-server:latest
+    depends_on:
+      producer:
+        condition: service_completed_successfully
+    ports:
+      - "8099:8099"
+    environment:
+      LSDC_ADDR: "0.0.0.0:8099"
+      LSDC_POOL_PATH: "/pool"
+      LSDC_DATA_PATH: "/data"
+      LSDC_DEV: "true"
+      LSDC_CONSOLE_SECRET: "this-is-a-32-byte-secret-for-k8s"
+      LSDC_ADMIN_SEED_USER: "admin"
+      LSDC_ADMIN_SEED_PASS: "changeme123456"
+    volumes:
+      - pool-data:/pool:ro
+      - lsdc-data:/data
+    restart: unless-stopped

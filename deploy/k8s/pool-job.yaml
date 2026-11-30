@@ -1,0 +1,47 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: lsdc-producer
+  namespace: lsdc
+  labels:
+    app.kubernetes.io/name: lsdc
+    app.kubernetes.io/component: producer
+spec:
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: lsdc
+        app.kubernetes.io/component: producer
+    spec:
+      restartPolicy: OnFailure
+      # Init container runs as root to set pool directory ownership
+      # before the non-root producer container writes to the PVC.
+      initContainers:
+        - name: pool-chown
+          image: busybox:musl
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c", "mkdir -p /pool && chown 65534:65534 /pool"]
+          volumeMounts:
+            - name: pool
+              mountPath: /pool
+          securityContext:
+            runAsUser: 0
+      containers:
+        - name: producer
+          image: lsdc-producer:latest
+          imagePullPolicy: Never
+          args: ["--out", "/pool", "--frames", "60"]
+          volumeMounts:
+            - name: pool
+              mountPath: /pool
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "64Mi"
+            limits:
+              memory: "256Mi"
+      volumes:
+        - name: pool
+          persistentVolumeClaim:
+            claimName: pool-data

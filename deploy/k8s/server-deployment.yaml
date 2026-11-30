@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lsdc-server
+  namespace: lsdc
+  labels:
+    app.kubernetes.io/name: lsdc
+    app.kubernetes.io/component: server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: lsdc
+      app.kubernetes.io/component: server
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: lsdc
+        app.kubernetes.io/component: server
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        # uid 65534 (nobody) matches the pool directory ownership set by
+        # the producer job's init container.
+        runAsUser: 65534
+        runAsGroup: 65534
+      containers:
+        - name: server
+          image: lsdc-server:latest
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8099
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: lsdc-config
+            - secretRef:
+                name: lsdc-secret
+          volumeMounts:
+            - name: pool
+              mountPath: /pool
+              readOnly: true
+            - name: data
+              mountPath: /data
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8099
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8099
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              memory: "256Mi"
+      volumes:
+        - name: pool
+          persistentVolumeClaim:
+            claimName: pool-data
+        - name: data
+          persistentVolumeClaim:
+            claimName: lsdc-data

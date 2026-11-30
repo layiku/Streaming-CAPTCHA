@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LSDC CAPTCHA E2E Fixture</title>
+</head>
+<body>
+  <div id="captcha-container"></div>
+  <div id="status">loading</div>
+  <div id="result"></div>
+
+  <script>
+    // Patch RTCPeerConnection *before* the ES module loads so we can detect
+    // when the server sends SessionMeta over the DataChannel.  Once meta
+    // arrives we set data-state="ready" on the canvas — Playwright waits for
+    // this attribute before clicking.
+    const _NativePC = window.RTCPeerConnection;
+    window.RTCPeerConnection = class extends _NativePC {
+      constructor(...args) {
+        super(...args);
+        this.addEventListener('datachannel', (ev) => {
+          ev.channel.addEventListener('message', (msgEv) => {
+            try {
+              const p = JSON.parse(msgEv.data);
+              if (p.type === 'challenge') {
+                const canvas = document.querySelector('#captcha-container canvas');
+                if (canvas) canvas.dataset.state = 'ready';
+              }
+            } catch {}
+          });
+        });
+      }
+    };
+  </script>
+
+  <script type="module">
+    import { solveCaptcha } from '/captcha/lsdc-captcha.mjs';
+
+    document.getElementById('status').textContent = 'connecting';
+
+    solveCaptcha(document.getElementById('captcha-container'), '/offer')
+      .then(r => {
+        document.getElementById('result').textContent = JSON.stringify(r);
+        document.getElementById('status').textContent = 'done';
+      })
+      .catch(e => {
+        document.getElementById('status').textContent = 'error:' + e.message;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+# ─── Pool data — never commit ────────────────────────────────────────────────
+*.h264
+*.idx
+
+# ─── Go build output ─────────────────────────────────────────────────────────
+/server
+/producer
+/nosh
+/calibrate
+bin/
+
+# Go test & coverage artifacts
+coverage.out
+coverage.html
+*.test
+/tmp/
+
+# Go workspace (local multi-module dev)
+go.work
+go.work.sum
+
+# ─── Frontend build output ───────────────────────────────────────────────────
+# Built assets are regenerated; keep placeholder index.html so //go:embed compiles on clone
+web/*/dist/
+internal/console/dist/*
+!internal/console/dist/index.html
+
+# ─── Node ────────────────────────────────────────────────────────────────────
+node_modules/
+web/*/node_modules/
+.npm/
+.pnpm-store/
+
+# ─── Playwright & Python venv ────────────────────────────────────────────────
+venv/
+web/captcha/playwright-report/
+web/captcha/test-results/
+
+# ─── Runtime-generated files ─────────────────────────────────────────────────
+admins.json
+audit.log
+testdata/pool/admins.json
+testdata/pool/audit.log
+*.db
+*.sqlite
+
+# ─── Docker ──────────────────────────────────────────────────────────────────
+.docker/
+
+# ─── Environment / secrets ───────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ─── OS & Editors ────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+*~
+.fuse_hidden*
+.Trash-*
+.nfs*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+*.swp
+*.swo
+\#*\#
+.\#*
+.dir-locals.el
+*.sublime-project
+*.sublime-workspace
+
+# ─── Misc ────────────────────────────────────────────────────────────────────
+*.pprof
+cpu.out
+mem.out
+trace.out
+internal/**/testdata/fuzz/*/
+
+# ─── Local AI agent instructions ─────────────────────────────────────────────
+AGENTS.md
+agents.md
+CLAUDE.md
+claude.md

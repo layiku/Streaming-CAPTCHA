@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lsdc-config
+  namespace: lsdc
+  labels:
+    app.kubernetes.io/name: lsdc
+data:
+  LSDC_ADDR: "0.0.0.0:8099"
+  LSDC_POOL_PATH: "/pool"
+  LSDC_DATA_PATH: "/data"
+  LSDC_DEV: "true"

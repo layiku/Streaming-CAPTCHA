@@ -1,0 +1,3 @@
+# Allow H.264 pool files in testdata — required for integration tests.
+!*.h264
+!*.idx
