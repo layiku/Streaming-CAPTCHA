@@ -11,6 +11,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT" /></a>
 </p>
 
+<p align="center">
+  <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
+</p>
+
 **LSDC** is a self-hosted, WebRTC-based CAPTCHA system that defeats automated bots using real-time H.264 video challenges, RTCP latency-bound frame validation, perceptual CIELAB decoy filtering, and pointer behavioral biometrics.
 
 A single static Go binary (`CGO_ENABLED=0`) serves both the WebRTC CAPTCHA engine and an embedded React admin console with live WebSocket metrics, hot/cold pool rotation, session control, and immutable audit logging.

@@ -1,3 +1,5 @@
+> **Language:** **English** | [简体中文](../zh-CN/diagrams/component.md)
+
 # LSDC Component Diagrams
 
 ---

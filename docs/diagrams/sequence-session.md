@@ -1,3 +1,5 @@
+> **Language:** **English** | [简体中文](../zh-CN/diagrams/sequence-session.md)
+
 # LSDC Sequence Diagrams: Session Lifecycle
 
 Timing constants referenced throughout:

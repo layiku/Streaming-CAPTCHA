@@ -1,5 +1,7 @@
 # Mermaid Compatibility Rules
 
+> **Language:** **English** | [简体中文](zh-CN/mermaid-style.md)
+
 All Mermaid diagrams in this project MUST follow these rules for maximum
 compatibility with older renderers (older GitHub Enterprise, Confluence,
 IDE plugins, offline tools, etc.).

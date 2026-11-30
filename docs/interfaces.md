@@ -1,5 +1,7 @@
 # LSDC Interface Design Document
 
+> **Language:** **English** | [简体中文](zh-CN/interfaces.md)
+
 This document is the authoritative contract for all public interfaces.
 All implementation must satisfy these definitions.
 

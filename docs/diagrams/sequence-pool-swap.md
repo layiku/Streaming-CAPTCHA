@@ -1,3 +1,5 @@
+> **Language:** **English** | [简体中文](../zh-CN/diagrams/sequence-pool-swap.md)
+
 # LSDC Sequence Diagrams: Pool Swap Lifecycle
 
 Key concepts:

@@ -1,3 +1,5 @@
+> **Language:** **English** | [简体中文](../zh-CN/diagrams/interaction.md)
+
 # LSDC Interaction Diagrams
 
 ---

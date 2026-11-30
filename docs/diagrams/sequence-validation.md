@@ -1,3 +1,5 @@
+> **Language:** **English** | [简体中文](../zh-CN/diagrams/sequence-validation.md)
+
 # LSDC Sequence Diagrams: Validation Pipeline
 
 The validation pipeline runs 7 sequential stages inside the `Validator`

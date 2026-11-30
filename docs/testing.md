@@ -1,5 +1,7 @@
 # LSDC Testing Guide
 
+> **Language:** **English** | [简体中文](zh-CN/testing.md)
+
 ---
 
 ## Test Categories

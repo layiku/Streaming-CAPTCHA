@@ -1,5 +1,7 @@
 # LSDC Architecture Specification
 
+> **Language:** **English** | [简体中文](zh-CN/architecture.md)
+
 ## System context
 
 LSDC (Live-Stream Dynamic Challenge) is a WebRTC-based CAPTCHA service that

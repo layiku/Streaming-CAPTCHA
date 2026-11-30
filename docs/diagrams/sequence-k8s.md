@@ -1,3 +1,5 @@
+> **Language:** **English** | [简体中文](../zh-CN/diagrams/sequence-k8s.md)
+
 # LSDC Sequence Diagrams: Kubernetes Deployment
 
 ---

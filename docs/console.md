@@ -1,5 +1,7 @@
 # LSDC Admin Console Reference
 
+> **Language:** **English** | [简体中文](zh-CN/console.md)
+
 ## Overview
 
 The LSDC admin console is a web-based operations interface embedded in the main

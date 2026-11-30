@@ -1,5 +1,7 @@
 # LSDC Deployment Guide
 
+> **Language:** **English** | [简体中文](zh-CN/deploy.md)
+
 LSDC runs as two containers:
 
 | Container | Image | Purpose |

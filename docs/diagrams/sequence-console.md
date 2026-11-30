@@ -1,3 +1,5 @@
+> **Language:** **English** | [简体中文](../zh-CN/diagrams/sequence-console.md)
+
 # LSDC Sequence Diagrams: Admin Console Flows
 
 Security mechanisms: bcrypt password hashing, CSRF double-submit tokens,
