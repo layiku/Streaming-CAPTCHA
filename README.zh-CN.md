@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.svg" alt="LSDC Logo" width="120" height="120" />
+  <img src="docs/logo.jpg" alt="LSDC Logo" width="140" height="140" />
 </p>
 
 <h1 align="center">LSDC — 实时流动态挑战验证码</h1>
