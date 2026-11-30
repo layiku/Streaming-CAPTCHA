@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="LSDC Logo">
+  <rect width="256" height="256" rx="48" fill="#0F1117"/>
+  <!-- Muted slate ring (decoy/base) -->
+  <path
+    d="M 201.90 131.87 A 74 74 0 1 1 124.13 54.10"
+    fill="none"
+    stroke="#2B2F3A"
+    stroke-width="24"
+    stroke-linecap="butt"
+  />
+  <!-- Active light-lavender pulse arc -->
+  <path
+    d="M 131.87 54.10 A 74 74 0 0 1 201.90 124.13"
+    fill="none"
+    stroke="#C49BFF"
+    stroke-width="24"
+    stroke-linecap="butt"
+  />
+  <!-- Centered rounded play triangle -->
+  <path
+    d="M 112 100 L 156 128 L 112 156 Z"
+    fill="#FFFFFF"
+    stroke="#FFFFFF"
+    stroke-width="10"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -1,9 +1,15 @@
-# LSDC — Live-Stream Dynamic Challenge
+<p align="center">
+  <img src="docs/logo.svg" alt="LSDC Logo" width="120" height="120" />
+</p>
 
-[![Go](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)](https://go.dev/)
-[![WebRTC](https://img.shields.io/badge/WebRTC-pion%2Fv3-333333?logo=webrtc&logoColor=white)](https://github.com/pion/webrtc)
-[![Frontend](https://img.shields.io/badge/Console-React%2018%20%2B%20TypeScript-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+<h1 align="center">LSDC — Live-Stream Dynamic Challenge</h1>
+
+<p align="center">
+  <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white" alt="Go 1.22+" /></a>
+  <a href="https://github.com/pion/webrtc"><img src="https://img.shields.io/badge/WebRTC-pion%2Fv3-333333?logo=webrtc&logoColor=white" alt="WebRTC pion/v3" /></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/Console-React%2018%20%2B%20TypeScript-61DAFB?logo=react&logoColor=black" alt="React 18 + TypeScript" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT" /></a>
+</p>
 
 **LSDC** is a self-hosted, WebRTC-based CAPTCHA system that defeats automated bots using real-time H.264 video challenges, RTCP latency-bound frame validation, perceptual CIELAB decoy filtering, and pointer behavioral biometrics.
 
